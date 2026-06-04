@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #e9f7ef, #f4f6f9);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: white;
+            width: 90%;
+            max-width: 950px;
+            padding: 55px;
+            border-radius: 28px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .texto {
+            text-align: left;
+            max-width: 520px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e1f3e8;
+            color: #2E8B57;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2E8B57;
+            font-size: 58px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .botoes {
+            display: flex;
+            gap: 15px;
+        }
+
+        .botao {
+            text-decoration: none;
+            background-color: #2E8B57;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao:hover {
+            background-color: #246b45;
+            transform: translateY(-2px);
+        }
+
+        .botao-secundario {
+            background-color: #e1f3e8;
+            color: #2E8B57;
+        }
+
+        .botao-secundario:hover {
+            background-color: #cdebd9;
+        }
+
+        .imagem {
+            background-color: #e1f3e8;
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 105px;
+            box-shadow: inset 0 0 25px rgba(46, 139, 87, 0.18);
+        }
+
+        .info {
+            margin-top: 35px;
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background-color: #f4f6f9;
+            padding: 15px 18px;
+            border-radius: 16px;
+            color: #444;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        @media (max-width: 800px) {
+            .card {
+                flex-direction: column;
+                text-align: center;
+                padding: 35px;
+            }
+
+            .texto {
+                text-align: center;
+            }
+
+            .botoes {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            h1 {
+                font-size: 44px;
+            }
+
+            .imagem {
+                width: 210px;
+                height: 210px;
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <div class="texto">
+            <span class="tag">Sistema de Gestão Veterinária</span>
+
+            <h1>🐾 VetCare</h1>
+
+            <h2>Gestão Inteligente para Clínicas Veterinárias</h2>
+
+            <p>
+                Gerencie atendimentos, acompanhe seus pacientes e mantenha todas as
+                informações da clínica organizadas em um só lugar.
+            </p>
+            <div class="botoes">
+                <a href="/dashboard" class="botao">Entrar no Sistema</a>
+                <a href="#" class="botao botao-secundario">Conhecer Recursos</a>
+            </div>
+
+            <div class="info">
+            <div class="info-card">🐶 Pacientes</div>
+            <div class="info-card">👤 Responsáveis</div>
+            <div class="info-card">📅 Agendamentos</div>
+        </div>
+        </div>
+
+        <div class="imagem">
+            🐶
+        </div>
+
+    </div>
+
+</body>
+</html>

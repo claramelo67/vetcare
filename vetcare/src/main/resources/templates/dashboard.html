@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VetCare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        .topo {
+            background-color: #2E8B57;
+            color: white;
+            padding: 25px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topo h1 {
+            font-size: 28px;
+        }
+
+        .topo a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .conteudo {
+            padding: 45px 60px;
+        }
+
+        .boas-vindas {
+            margin-bottom: 35px;
+        }
+
+        .boas-vindas h2 {
+            font-size: 34px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .boas-vindas p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icone {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            color: #2E8B57;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            background-color: #2E8B57;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .resumo {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .resumo h3 {
+            color: #222;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .linha:last-child {
+            border-bottom: none;
+        }
+
+        .status {
+            color: #2E8B57;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topo, .conteudo {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topo">
+        <h1>🐾 VetCare</h1>
+        <a href="/">Sair</a>
+    </div>
+
+    <main class="conteudo">
+
+        <section class="boas-vindas">
+            <h2>Bem-vindo ao painel da clínica</h2>
+            <p>Gerencie pacientes, responsáveis e agendamentos de forma simples e organizada.</p>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="icone">🐶</div>
+                <h3>Pacientes</h3>
+                <p>Cadastre e acompanhe os animais atendidos pela clínica.</p>
+                <a href="/pacientes">Gerenciar Pacientes</a>
+            </div>
+
+            <div class="card">
+                <div class="icone">👤</div>
+                <h3>Responsáveis</h3>
+                <p>Organize os dados dos tutores responsáveis pelos pacientes.</p>
+                <a href="/responsaveis">Gerenciar Responsáveis</a>
+            </div>
+
+            <div class="card">
+                <div class="icone">📅</div>
+                <h3>Agendamentos</h3>
+                <p>Controle consultas, horários e atendimentos da clínica.</p>
+                <a href="/agendamentos">Gerenciar Agendamentos</a>
+            </div>
+
+        </section>
+
+        <section class="resumo">
+
+    <h3>Resumo Geral da Clínica</h3>
+
+    <div class="linha">
+        <span>🐶 Pacientes cadastrados</span>
+        <span class="status" th:text="${totalPacientes}">0</span>
+    </div>
+
+    <div class="linha">
+        <span>👤 Responsáveis cadastrados</span>
+        <span class="status" th:text="${totalResponsaveis}">0</span>
+    </div>
+
+    <div class="linha">
+        <span>📅 Agendamentos cadastrados</span>
+        <span class="status" th:text="${totalAgendamentos}">0</span>
+    </div>
+
+</section>
+
+    </main>
+
+</body>
+</html>

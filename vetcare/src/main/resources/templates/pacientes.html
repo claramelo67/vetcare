@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes - VetCare</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background:#f4f6f9;
+        }
+
+        .topo{
+            background:#2E8B57;
+            color:white;
+            padding:25px 60px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .topo h1{
+            font-size:30px;
+        }
+
+        .topo a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .container{
+            width:90%;
+            margin:40px auto;
+        }
+
+        .cabecalho{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        .cabecalho h2{
+            font-size:35px;
+            color:#222;
+        }
+
+        .novo{
+            background:#2E8B57;
+            color:white;
+            text-decoration:none;
+            padding:14px 22px;
+            border-radius:12px;
+            font-weight:bold;
+        }
+
+        .voltar-dashboard{
+            background:#6c757d;
+            color:white;
+            text-decoration:none;
+            padding:14px 22px;
+            border-radius:12px;
+            font-weight:bold;
+            margin-right:10px;
+        }
+
+        .tabela-card{
+            background:white;
+            border-radius:20px;
+            padding:25px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#2E8B57;
+            color:white;
+            padding:15px;
+            text-align:left;
+        }
+
+        td{
+            padding:15px;
+            border-bottom:1px solid #eee;
+        }
+
+        tr:hover{
+            background:#f7f7f7;
+        }
+
+        .vazio{
+            text-align:center;
+            padding:40px;
+            color:#888;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="topo">
+    <h1>🐾 VetCare</h1>
+    <a href="/dashboard">Dashboard</a>
+</div>
+
+<div class="container">
+
+    <div class="cabecalho">
+    <h2>🐶 Pacientes</h2>
+
+    <div>
+
+        <a href="/dashboard" class="voltar-dashboard">
+            ← Dashboard
+        </a>
+
+        <a href="/pacientes/novo" class="novo">
+            + Novo Paciente
+        </a>
+
+    </div>
+</div>
+
+    <div class="tabela-card">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Espécie</th>
+                <th>Raça</th>
+                <th>Idade</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="paciente : ${pacientes}">
+                <td th:text="${paciente.id}"></td>
+                <td th:text="${paciente.nome}"></td>
+                <td th:text="${paciente.especie}"></td>
+                <td th:text="${paciente.raca}"></td>
+                <td th:text="${paciente.idade}"></td>
+                <td>
+                <a th:href="@{/pacientes/editar/{id}(id=${paciente.id})}"
+                style="background:#ffc107; color:#222; padding:8px 12px; border-radius:8px; text-decoration:none; margin-right:8px;">
+                Editar
+                </a>
+
+                <a th:href="@{/pacientes/excluir/{id}(id=${paciente.id})}"
+                style="background:#dc3545; color:white; padding:8px 12px; border-radius:8px; text-decoration:none;">
+                Excluir
+                </a>
+            </td>
+                        </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="vazio" th:if="${#lists.isEmpty(pacientes)}">
+            Nenhum paciente cadastrado.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
